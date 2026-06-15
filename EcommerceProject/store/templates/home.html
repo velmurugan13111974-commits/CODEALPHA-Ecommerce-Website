@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My E-Commerce Store</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f4f4;
+            margin:0;
+        }
+
+        h1{
+            background:#007bff;
+            color:white;
+            padding:20px;
+            text-align:center;
+            margin:0;
+        }
+
+        .products{
+            display:flex;
+            flex-wrap:wrap;
+            justify-content:center;
+            gap:20px;
+            padding:20px;
+        }
+
+        .card{
+            background:white;
+            width:250px;
+            padding:15px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        button{
+            background:green;
+            color:white;
+            border:none;
+            padding:10px;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+<a href="/register/">Register</a>
+|
+<a href="/login/">Login</a>
+|
+<a href="/cart/">View Cart</a>
+
+<hr>
+<h1>🛒 My E-Commerce Store</h1>
+
+<div class="products">
+
+{% for product in products %}
+
+<div class="card">
+
+   <h2>
+    <a href="/product/{{ product.id }}/">
+        {{ product.name }}
+    </a>
+</h2>
+
+    <p>{{ product.description }}</p>
+
+    <h3>₹{{ product.price }}</h3>
+
+    <button>Add to Cart</button>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>
